@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>DigiCafe</title>
+  <link href="tyyli.css" rel="stylesheet">
+
+</head>
+<body>
+  <div class="topnav" id="myTopnav">
+  <a href="index.html" >Etusivu</a>
+  <a href="digicafe.html"class="active">DigiCafe</a>
+  <a href="palaveri.html">Palaveri</a>
+  <a href="tyopaikat.html">Työpaikat</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+  <h1>DigiCafe – Tiedot</h1>
+  <div id="digicafe"></div>
+
+  <script>
+    // Vaihda URL omaan raw-linkkiisi
+    const url = "https://raw.githubusercontent.com/SSilvennoinen/json/main/digicafe.json";
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        let html = `<h2>${data.yritys}</h2>`;
+        html += `<p><strong>Osoite:</strong> ${data.yhteystiedot.osoite}</p>`;
+        html += `<p><strong>Puhelin:</strong> ${data.yhteystiedot.puhelin}</p>`;
+        html += `<p><strong>Email:</strong> ${data.yhteystiedot.email}</p>`;
+
+        html += `<h3>Tuotteet</h3><ul>`;
+        data.tuotteet.forEach(tuote => {
+          html += `<li>${tuote}</li>`;
+        });
+        html += `</ul>`;
+
+        html += `<h3>Henkilökunta</h3><ul>`;
+        data.henkilokunta.forEach(hl => {
+          html += `<li>${hl.nimi} – ${hl.titteli}</li>`;
+        });
+        html += `</ul>`;
+
+        document.getElementById("digicafe").innerHTML = html;
+      })
+      .catch(error => {
+        document.getElementById("digicafe").innerHTML = "<p>Tietoja ei voitu hakea.</p>";
+        console.error("Virhe haussa:", error);
+      });
+         function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+} 
+ // 🔹 Navigaation toiminta
+    function myFunction() {
+      var x = document.getElementById("myTopnav");
+      if (x.className === "topnav") {
+        x.className += " responsive";
+      } else {
+        x.className = "topnav";
+      }
+    }
+
+  </script>
+</body>
+</html>

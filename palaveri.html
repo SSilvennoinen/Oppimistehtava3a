@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="tyyli.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html" >Etusivu</a>
+  <a href="digicafe.html">DigiCafe</a>
+  <a href="palaveri.html" class="active">Palaveri</a>
+  <a href="tyopaikat.html">Työpaikat</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+<div id ="vastaus" style="padding-left:16px">
+    <h1>Palaverin tiedot</h1>
+  </div>
+<script>
+
+// Funktio joka käsittelee json-datan
+
+   function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+} 
+</script>
+<!-- Palaveri-osio -->
+  <div id="palaveridata" style="padding-left:16px; margin-top:40px;"></div>
+ <script>
+    fetch('https://raw.githubusercontent.com/SSilvennoinen/json/main/palaverit.json')
+      .then(response => response.json())
+      .then(function (data) {
+        var palaveri = "<h2>" + data.aihe + "</h2>";
+        palaveri += "<p><strong>Osallistujien lukumäärä:</strong> " + data.osallistujien_lukumäärä + "</p>";
+        palaveri += "<p><strong>Osallistujat:</strong> " + data.osallistujat.join(", ") + "</p>";
+        palaveri += "<p><strong>Paikka:</strong> " + data.paikka + "</p>";
+        palaveri += "<p><strong>Alkamisaika:</strong> " + new Date(data.alkamisaika).toLocaleString("fi-FI") + "</p>";
+        palaveri += "<p><strong>Kesto:</strong> " + data.kesto_min + " minuuttia</p>";
+        document.getElementById("palaveridata").innerHTML = palaveri;
+      })
+      .catch(function (error) {
+        document.getElementById("palaveridata").innerHTML = "<p>Palaverin tietoja ei voitu hakea</p>";
+      });
+
+    // 🔹 Navigaation toiminta
+    function myFunction() {
+      var x = document.getElementById("myTopnav");
+      if (x.className === "topnav") {
+        x.className += " responsive";
+      } else {
+        x.className = "topnav";
+      }
+    }
+
+</script>
+</body>
+</html>

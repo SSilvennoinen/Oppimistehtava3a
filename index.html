@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fin">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="tyyli.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Load an icon library to show a hamburger menu (bars) on small screens -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<div class="topnav" id="myTopnav">
+  <a href="index.html" class="active">Etusivu</a>
+  <a href="digicafe.html">DigiCafe</a>
+  <a href="palaveri.html">Palaveri</a>
+  <a href="tyopaikat.html">Työpaikat</a>
+  <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+    <i class="fa fa-bars"></i>
+  </a>
+</div>
+<div id ="vastaus" style="padding-left:16px">
+  </div>
+<script>
+  fetch('https://jaakkola.github.io/json/digitekniikat.json')
+  // Muunnetaan vastaus JSON muotoon
+.then(function (response) {
+return response.json();
+})
+// Käsitellään muunnettu (eli JSON muotoinen) vastaus
+.then(function (responseJson) {
+// Testataan onnistuuko json-luku
+// jos onnistuu päivitetään tähän json-datan käsittelevän funktion kutsu
+kerro(responseJson);
+})
+// Jos tuli jokin virhe
+.catch(function (error) {
+document.getElementById("vastaus").innerHTML =
+"<p>Tietoa ei pystytä hakemaan</p>";
+})
+// Funktio joka käsittelee json-datan
+function kerro(data) {
+  var teksti = ""; // määritellään muuttuja, johon tulostettava tieto kerätään
+// otsikkotiedon hakeminen ja sijoittaminen h1-elementtiin
+teksti = "<h1>" + data.otsikko + "</h1>";
+teksti = teksti + "<p>" + data.kuvaus + "</p>";
+teksti = teksti + "<p><img src='" + data.kuva + "' alt='Kuva'></p>";
+teksti = teksti + "<h3>Opintojakso: " + data.opintojakso.nimi + "</h3>";
+teksti = teksti + "<ul>"
+for(var i = 0; i < data.sisalto.length; i++) {
+teksti = teksti + "<li>" + data.sisalto[i] + "</li>";
+}
+teksti = teksti + "</ul>"
+// tähän tulee muiden tietojen käsittely kohta
+// teksti-muuttujan sisällön tulostus
+
+
+teksti = teksti + "<h3>Linkit</h3><ul>";
+for(var i = 0; i < data.tekniikat.length; i++) {
+teksti += "<li><a href='" + data.tekniikat[i].linkki + "' target='_blank'>" + data.tekniikat[i].aihe + "</a></li>";}
+// tähän tulee muiden tietojen käsittely kohta
+// teksti-muuttujan sisällön tulostus
+document.getElementById("vastaus").innerHTML = teksti;
+}
+   function myFunction() {
+  var x = document.getElementById("myTopnav");
+  if (x.className === "topnav") {
+    x.className += " responsive";
+  } else {
+    x.className = "topnav";
+  }
+} 
+
+    // 🔹 Navigaation toiminta
+    function myFunction() {
+      var x = document.getElementById("myTopnav");
+      if (x.className === "topnav") {
+        x.className += " responsive";
+      } else {
+        x.className = "topnav";
+      }
+    }
+
+</script>
+</body>
+</html>

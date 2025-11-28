@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <title>Vantaan työpaikat</title>
+  <link href="tyyli.css" rel="stylesheet">
+</head>
+<body>
+  <div class="topnav" id="myTopnav">
+    <a href="index.html">Etusivu</a>
+    <a href="digicafe.html">DigiCafe</a>
+    <a href="palaveri.html">Palaveri</a>
+    <a href="tyopaikat.html" class="active">Työpaikat</a>
+    <a href="javascript:void(0);" class="icon" onclick="myFunction()">
+      <i class="fa fa-bars"></i>
+    </a>
+  </div>
+
+  <h1>Teknisen alan työpaikat Vantaalla</h1>
+  <ul id="tyopaikat"></ul>
+
+  <script>
+    const url = "http://gis.vantaa.fi/rest/tyopaikat/v1/Tekninen ala";
+
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        const lista = document.getElementById("tyopaikat");
+        data.forEach(paikka => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <strong>${paikka.tyotehtava}</strong><br>
+            ${paikka.osoite}<br>
+            <a href="${paikka.linkki}" target="_blank">Lisätiedot</a>
+          `;
+          lista.appendChild(li);
+        });
+      })
+      .catch(error => {
+        document.getElementById("tyopaikat").innerHTML =
+          "<p>Työpaikkojen hakeminen epäonnistui.</p>";
+        console.error("Virhe haussa:", error);
+      });
+
+    // Navigaation toiminta
+    function myFunction() {
+      var x = document.getElementById("myTopnav");
+      if (x.className === "topnav") {
+        x.className += " responsive";
+      } else {
+        x.className = "topnav";
+      }
+    }
+  </script>
+</body>
+</html>
